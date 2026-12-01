@@ -1,0 +1,43 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Switch to DJ mode
+        2. Load a track on Deck A
+        3. …
+  - type: input
+    id: version
+    attributes:
+      label: InnerPlayer version
+      description: InnerPlayer → About InnerPlayer
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac
+      placeholder: macOS 26.1, MacBook Pro M3
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: File format / Rekordbox version (if relevant)
+      placeholder: MP3 320 kbps, Rekordbox 7.2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Crash report or screenshots
+      description: For a crash, attach the report from Console → Crash Reports (InnerPlayer-….ips).

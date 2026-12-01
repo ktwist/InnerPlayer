@@ -1,0 +1,17 @@
+.build/
+build/
+*.app
+.DS_Store
+.swiftpm/
+__pycache__/
+*.pyc
+
+# Optional extras kept in their own repository (see Package.swift)
+Sources/InnerPlayer/Private/
+Tests/InnerPlayerTests/Private
+
+# Affinity lock files
+*.af~lock~
+
+# Design files (Affinity), kept in the optional extras repo; Drawings links there
+Drawings
