@@ -5,7 +5,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [0.7.1] - 2026-12-01
+## [0.7.2] - 2026-12-01
 
 ### Changed
 - Simpler app icon: one scale arc with the key marks instead of a ring of ticks.
@@ -37,6 +37,6 @@ First public release.
 - Camelot key colours, BPM tint, Rekordbox colour tags, album-art tint.
 - Themes: Graphite (system colours), Midnight and Aubergine.
 
-[Unreleased]: https://github.com/ktwist/InnerPlayer/compare/v0.7.1...HEAD
-[0.7.1]: https://github.com/ktwist/InnerPlayer/releases/tag/v0.7.1
+[Unreleased]: https://github.com/ktwist/InnerPlayer/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/ktwist/InnerPlayer/releases/tag/v0.7.2
 [0.7.0]: https://github.com/ktwist/InnerPlayer/releases/tag/v0.7.0
