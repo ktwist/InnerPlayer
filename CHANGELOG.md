@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Simpler app icon: one scale arc with the key marks instead of a ring of ticks.
+
+### Added
+- Website at https://ktwist.github.io/InnerPlayer/ (in `docs/`).
+
 ## [0.7.0] - Unreleased
 
 First public release.

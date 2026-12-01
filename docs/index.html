@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InnerPlayer: free music player and DJ app for macOS</title>
+  <meta name="description" content="A free, open-source music player and two-deck DJ app for macOS. Player mode with an analog VU meter, two decks with beat sync, and your Rekordbox library, read-only.">
+  <meta property="og:title" content="InnerPlayer">
+  <meta property="og:description" content="A free, open-source music player and two-deck DJ app for macOS.">
+  <meta property="og:image" content="https://ktwist.github.io/InnerPlayer/screenshot.png">
+  <meta property="og:url" content="https://ktwist.github.io/InnerPlayer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-256.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <!-- The Player in its three themes, faint behind the top of the page. -->
+  <img class="backdrop" src="players-bg.jpg" alt="" aria-hidden="true">
+  <header class="top">
+    <a class="brand" href="#">
+      <img src="icon.svg" alt="" width="72" height="72">
+      <span>InnerPlayer</span>
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/ktwist/InnerPlayer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Play your music.<br>Mix it when you feel like it.</h1>
+      <p class="lead">A free, open-source music player and two-deck DJ app for macOS.
+        Browse your folders, play straight through them, or switch to two decks
+        with beat sync. It reads your Rekordbox library without ever changing it.</p>
+      <div class="cta">
+        <a class="button primary" href="https://github.com/ktwist/InnerPlayer/releases/latest">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M5 19h14" /></svg>
+          Download for Mac
+        </a>
+        <a class="button" href="https://github.com/ktwist/InnerPlayer">View on GitHub</a>
+      </div>
+      <p class="meta">macOS 14 or later · Apple Silicon and Intel · Free, MIT license</p>
+      <figure class="shot">
+        <img src="screenshot.png" width="1600" height="1089"
+             alt="InnerPlayer in Player mode: the deck with cover, waveform and transport, the analog VU meter and volume knob, a track list and the inspector">
+      </figure>
+    </section>
+
+    <section id="features" class="features">
+      <h2>What it does</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Player mode</h3>
+          <p>One deck, a big cover and the queue playing on through your list. Media keys and Control Center
+            work, and an analog VU meter moves with the music.</p>
+        </article>
+        <article class="card">
+          <h3>DJ mode</h3>
+          <p>Two decks and a mixer: 3-band EQ with low kill, channel faders, level meters and a crossfader.
+            Tempo and beat sync from Rekordbox beatgrids, locked within about 0.2 ms.</p>
+        </article>
+        <article class="card">
+          <h3>Your Rekordbox library</h3>
+          <p>Playlists, beatgrids, keys and colours from Rekordbox 6 and 7, read from a copy of its database.
+            The original is never touched.</p>
+        </article>
+        <article class="card">
+          <h3>Find what mixes</h3>
+          <p>Search by title, artist or key, sort by BPM or round the Camelot wheel, and <em>Match</em> shows
+            only the tracks that fit the playing one by key and tempo.</p>
+        </article>
+        <article class="card">
+          <h3>Your folders</h3>
+          <p>MP3, AAC, WAV, AIFF, FLAC and ALAC straight from your folders. Rename, move, copy and trash
+            inside the app; the list follows changes made in Finder.</p>
+        </article>
+        <article class="card">
+          <h3>Private by design</h3>
+          <p>Works entirely offline. No accounts, no tracking, no network connections. Your files change only
+            when you rename, move or trash them yourself.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="download" class="download">
+      <h2>Download and first launch</h2>
+      <div class="panel steps">
+        <ol>
+          <li>
+            <span class="num">1</span>
+            <div>
+              <h3>Download</h3>
+              <p>Get <code>InnerPlayer-&lt;version&gt;.zip</code> from the
+                <a href="https://github.com/ktwist/InnerPlayer/releases/latest">latest release</a>, unzip it
+                and move <strong>InnerPlayer</strong> to your Applications folder.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div>
+              <h3>Open it once</h3>
+              <p>InnerPlayer isn't notarized by Apple yet, so macOS blocks the first launch
+                (“Apple could not verify…”). Click <strong>Done</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <div>
+              <h3>Allow it</h3>
+              <p>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll to
+                “InnerPlayer was blocked…” and click <strong>Open Anyway</strong>. You only do this once.
+                On macOS 14 you can instead right-click the app and choose <strong>Open</strong>.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="note">When you add a music folder, macOS asks whether InnerPlayer may read it. Click
+          <strong>Allow</strong>.</p>
+      </div>
+      <div class="cta center">
+        <a class="button primary" href="https://github.com/ktwist/InnerPlayer/releases/latest">Download for Mac</a>
+      </div>
+    </section>
+
+    <section class="open">
+      <div class="panel inset">
+        <h2>Open source</h2>
+        <p>InnerPlayer is MIT-licensed and written in Swift with SwiftUI and AVFoundation. Ideas, bug reports
+          and pull requests are welcome on
+          <a href="https://github.com/ktwist/InnerPlayer">GitHub</a>; see
+          <a href="https://github.com/ktwist/InnerPlayer/blob/main/CONTRIBUTING.md">how to contribute</a> and
+          the <a href="https://github.com/ktwist/InnerPlayer/blob/main/CHANGELOG.md">changelog</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Edin Raimovic · <a href="https://github.com/ktwist/InnerPlayer/blob/main/LICENSE">MIT License</a> ·
+      <a href="https://github.com/ktwist/InnerPlayer/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></p>
+    <p class="small">InnerPlayer is an independent project, not affiliated with or endorsed by AlphaTheta /
+      Pioneer DJ. rekordbox is a trademark of AlphaTheta Corporation.</p>
+  </footer>
+</body>
+</html>

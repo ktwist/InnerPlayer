@@ -48,20 +48,24 @@ def plate(x, y, name, top=NAVY_3, bottom=NAVY):
 
 
 def knob(x, y):
-    """The Player-mode volume knob: tick ring lit in deck colour, raised bezel, dot pointer."""
+    """The Player-mode volume knob: one scale arc with 7 key marks, lit in deck colour; raised bezel, dot pointer."""
     cx, cy, v = x + S / 2, y + S / 2 + 10, 0.72
     plate(x, y, "knob")
-    out.append('<g id="ticks">')
-    for i in range(31):
-        a = 135 + 270 * i / 30
-        major = i % 5 == 0
-        r1, r0 = 330, 330 - (60 if major else 36)
-        x0, y0 = pol(cx, cy, r0, a)
-        x1, y1 = pol(cx, cy, r1, a)
-        lit = i / 30 <= v
+    # Scale: one continuous arc (lit to the knob's position, dim after) and only the 7 key marks.
+    r_arc, lit_end = 300, 135 + 270 * v
+    out.append('<g id="scale">')
+    out.append(f'<path id="arc-dim" d="{arc(cx, cy, r_arc, lit_end, 405)}" fill="none" stroke="#98989D" '
+               f'stroke-opacity="0.3" stroke-width="12" stroke-linecap="round"/>')
+    out.append(f'<path id="arc-lit" d="{arc(cx, cy, r_arc, 135, lit_end)}" fill="none" stroke="{CYAN}" '
+               f'stroke-width="12" stroke-linecap="round"/>')
+    for i in range(7):
+        a = 135 + 270 * i / 6
+        lit = i / 6 <= v
+        x0, y0 = pol(cx, cy, r_arc, a)
+        x1, y1 = pol(cx, cy, r_arc + 48, a)
         out.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" '
                    f'stroke="{CYAN if lit else "#98989D"}" stroke-opacity="{1 if lit else 0.3}" '
-                   f'stroke-width="{16 if major else 9}" stroke-linecap="round"/>')
+                   f'stroke-width="16" stroke-linecap="round"/>')
     out.append('</g>')
     defs.append('<linearGradient id="g-bezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E7486"/>'
                 '<stop offset="1" stop-color="#1C2133"/></linearGradient>')
