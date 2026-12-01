@@ -18,8 +18,19 @@ private func names(_ library: LibraryModel) -> [String] {
 }
 
 /// Waits for the folder watcher / background copies to catch up.
+/// Fixed wait, for checking that something did *not* happen.
 private func settle(_ seconds: Double = 0.6) async {
     try? await Task.sleep(for: .seconds(seconds))
+}
+
+/// Waits until `condition` holds, up to `timeout` (file operations and folder watching are asynchronous,
+/// and shared CI machines can take several times longer than a Mac on a desk).
+@MainActor
+private func eventually(timeout: Double = 5, _ condition: () -> Bool) async {
+    let deadline = Date().addingTimeInterval(timeout)
+    while !condition(), Date() < deadline {
+        try? await Task.sleep(for: .milliseconds(50))
+    }
 }
 
 @MainActor
@@ -132,19 +143,19 @@ struct LibraryTests {
         let pid = library.createPlaylist(with: [a])
 
         library.transfer([a], to: other, copy: false)
-        await settle()
+        await eventually { names(library) == ["b.mp3"] }
         #expect(names(library) == ["b.mp3"])
         #expect(library.playlists.first { $0.id == pid }?.paths == [other.appendingPathComponent("a.mp3").path])
 
         library.transfer([b], to: other, copy: true)
-        await settle()
+        await eventually { library.fileError != nil }
         #expect(library.fileError != nil)  // never replaces
         #expect(names(library) == ["b.mp3"])
 
         library.fileError = nil
         let c = dir.file("c.mp3", in: music)
         library.transfer([c], to: other, copy: true)
-        await settle()
+        await eventually { FileManager.default.fileExists(atPath: other.appendingPathComponent("c.mp3").path) }
         #expect(library.fileError == nil)
         #expect(FileManager.default.fileExists(atPath: other.appendingPathComponent("c.mp3").path))
         #expect(names(library).contains("c.mp3"))  // copy leaves the original
@@ -272,7 +283,7 @@ struct LibraryTests {
 
         // A track from the list moves.
         #expect(library.drop([listed, fromFinder], onFolder: target, copy: false))
-        await settle()
+        await eventually { FileManager.default.fileExists(atPath: target.appendingPathComponent("listed.mp3").path) }
         #expect(FileManager.default.fileExists(atPath: target.appendingPathComponent("listed.mp3").path))
         #expect(FileManager.default.fileExists(atPath: fromFinder.path))
         #expect(!FileManager.default.fileExists(atPath: target.appendingPathComponent("finder.mp3").path))
@@ -311,12 +322,12 @@ struct LibraryTests {
         let rowID = library.tracks[0].id
 
         dir.file("b.mp3", in: music)
-        await settle()
+        await eventually { names(library) == ["a.mp3", "b.mp3"] }
         #expect(names(library) == ["a.mp3", "b.mp3"])
         #expect(library.tracks[0].id == rowID)  // existing rows are kept
 
         try FileManager.default.moveItem(at: a, to: music.appendingPathComponent("c.mp3"))
-        await settle()
+        await eventually { names(library) == ["b.mp3", "c.mp3"] }
         #expect(names(library) == ["b.mp3", "c.mp3"])
     }
 
@@ -327,7 +338,7 @@ struct LibraryTests {
         let library = makeLibrary(dir, root: music)
         library.source = .folder(sub)
         try FileManager.default.removeItem(at: sub)
-        await settle()
+        await eventually { library.source == .folder(music) }
         #expect(library.source == .folder(music))
     }
 }
