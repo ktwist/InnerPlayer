@@ -1,16 +1,20 @@
-/* InnerPlayer site: the Player's look. Graphite, soft raised and recessed surfaces lit from the top left
+/* InnerPlayer site: the Player's look in its Midnight theme (Theme.swift: window #0F1424, bar #161D33),
+   soft raised and recessed surfaces lit from the top left
    at 45°, small radii, white accents and a glow only on what's active. */
 
 :root {
-  --bg: #2c2c2e;
-  --surface: #333336;
-  --well: #242426;
-  --text: #f2f2f7;
-  --secondary: #a1a1a8;
-  --tertiary: #6c6c72;
-  --raised: 5px 5px 12px rgba(0, 0, 0, 0.5), -3px -3px 8px rgba(255, 255, 255, 0.045);
-  --raised-small: 3px 3px 7px rgba(0, 0, 0, 0.45), -2px -2px 5px rgba(255, 255, 255, 0.04);
-  --inset: inset 3px 3px 7px rgba(0, 0, 0, 0.55), inset -2px -2px 5px rgba(255, 255, 255, 0.05);
+  --bg: #0f1424;
+  --surface: #161d33;
+  --well: #0b1020;
+  --text: #eef2ff;
+  --secondary: #8c98b8;
+  --tertiary: #56617f;
+  --accent: #22d3ee;        /* Midnight's Deck A: cyan, as in the app icon */
+  --accent-2: #f472b6;      /* Midnight's Deck B: pink, used only blended with the cyan */
+  --glow: rgba(34, 211, 238, 0.45);
+  --raised: 5px 5px 12px rgba(0, 0, 0, 0.5), -3px -3px 8px rgba(140, 165, 255, 0.06);
+  --raised-small: 3px 3px 7px rgba(0, 0, 0, 0.45), -2px -2px 5px rgba(140, 165, 255, 0.05);
+  --inset: inset 3px 3px 7px rgba(0, 0, 0, 0.55), inset -2px -2px 5px rgba(140, 165, 255, 0.06);
   --radius: 8px;
   --max: 1080px;
 }
@@ -28,7 +32,18 @@ body {
 }
 
 a { color: var(--text); text-decoration-color: var(--tertiary); text-underline-offset: 3px; }
-a:hover { text-decoration-color: var(--text); }
+a:hover { text-decoration-color: var(--accent); }
+::selection { background: rgba(34, 211, 238, 0.3); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+em { color: var(--accent); font-style: normal; }
+
+/* The headline's second line: Deck A's cyan mixing into Deck B's pink */
+.mix {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 h1, h2, h3 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; text-wrap: balance; }
 h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 300; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 20px; }
@@ -43,7 +58,7 @@ code {
   border-radius: 4px;
 }
 
-/* Backdrop: the Player in its three themes, fully visible at the top, fading into the page. */
+/* Backdrop: the Player in its Midnight theme, fully visible at the top, fading into the page. */
 .backdrop {
   position: absolute;
   top: 118px;   /* just below the header (72 pt logo + 2 × 22 pt padding), so the logo and menu stay clear */
@@ -73,7 +88,7 @@ code {
 .brand img { width: 72px; height: 72px; border-radius: 15px; }
 nav { display: flex; gap: 22px; }
 nav a { color: var(--secondary); text-decoration: none; font-size: 15px; }
-nav a:hover { color: var(--text); }
+nav a:hover { color: var(--accent); }
 
 main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 section { padding: 56px 0; }
@@ -106,9 +121,10 @@ section { padding: 56px 0; }
 .button.primary svg {
   width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2;
   stroke-linecap: round; stroke-linejoin: round;
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
+  color: var(--accent);
+  filter: drop-shadow(0 0 4px var(--glow));
 }
-.button.primary:hover { box-shadow: var(--raised), 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 14px rgba(255, 255, 255, 0.18); }
+.button.primary:hover { box-shadow: var(--raised), 0 0 0 1px var(--glow), 0 0 16px rgba(34, 211, 238, 0.25); }
 
 /* The hero's buttons are flat (no depth); the primary one is a shade brighter. */
 .hero .button {
@@ -116,10 +132,10 @@ section { padding: 56px 0; }
   box-shadow: none;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.hero .button:hover { background: #3a3a3e; box-shadow: none; }
+.hero .button:hover { background: #1f2843; box-shadow: none; }
 .hero .button:active { transform: scale(0.98); box-shadow: none; }
-.hero .button.primary { background: #404044; border-color: rgba(255, 255, 255, 0.14); }
-.hero .button.primary:hover { background: #47474c; box-shadow: none; }
+.hero .button.primary { background: #243052; border-color: rgba(34, 211, 238, 0.4); box-shadow: 0 0 18px rgba(34, 211, 238, 0.12); }
+.hero .button.primary:hover { background: #2b385f; box-shadow: 0 0 22px rgba(34, 211, 238, 0.25); }
 
 /* Screenshot in a recessed frame */
 .shot {
@@ -129,7 +145,10 @@ section { padding: 56px 0; }
   background: var(--well);
   box-shadow: var(--inset);
 }
-.shot img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.shot img, .shot video { display: block; width: 100%; height: auto; border-radius: 6px; }
+.shot video { aspect-ratio: 16 / 9; background: #0a0d18; }
+.shot:has(video) { box-shadow: var(--inset), 0 0 60px rgba(34, 211, 238, 0.07); }
+.shot + .shot { margin-top: 28px; }
 
 /* Panels */
 .panel {
@@ -150,6 +169,8 @@ section { padding: 56px 0; }
   box-shadow: var(--raised);
 }
 .card p { color: var(--secondary); margin: 0; font-size: 16px; }
+.card { transition: box-shadow 0.2s ease; }
+.card:hover { box-shadow: var(--raised), 0 0 0 1px rgba(34, 211, 238, 0.25); }
 
 /* First-launch steps with recessed numbers */
 .steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
@@ -162,6 +183,8 @@ section { padding: 56px 0; }
   background: var(--well);
   box-shadow: var(--inset);
   font: 600 15px "SF Mono", Menlo, monospace;
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--glow);   /* lit, like an active control in the app */
 }
 .steps .note { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 15px; }
 .cta.center { margin-top: 32px; }
@@ -193,5 +216,5 @@ footer .small { font-size: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button { transition: none; }
+  .button, .card { transition: none; }
 }

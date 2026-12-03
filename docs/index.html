@@ -10,12 +10,13 @@
   <meta property="og:image" content="https://ktwist.github.io/InnerPlayer/screenshot.png">
   <meta property="og:url" content="https://ktwist.github.io/InnerPlayer/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f1424">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-256.png">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <!-- The Player in its three themes, faint behind the top of the page. -->
+  <!-- The Player in its Midnight theme (the page's colours), faint behind the top of the page. -->
   <img class="backdrop" src="players-bg.jpg" alt="" aria-hidden="true">
   <header class="top">
     <a class="brand" href="#">
@@ -31,7 +32,7 @@
 
   <main>
     <section class="hero">
-      <h1>Play your music.<br>Mix it when you feel like it.</h1>
+      <h1>Play your music.<br><span class="mix">Mix it when you feel like it.</span></h1>
       <p class="lead">A free, open-source music player and two-deck DJ app for macOS.
         Browse your folders, play straight through them, or switch to two decks
         with beat sync. It reads your Rekordbox library without ever changing it.</p>
@@ -43,6 +44,13 @@
         <a class="button" href="https://github.com/ktwist/InnerPlayer">View on GitHub</a>
       </div>
       <p class="meta">macOS 14 or later · Apple Silicon and Intel · Free, MIT license</p>
+      <!-- The promo (Blender, from the Player mockups), silent until the visitor turns the sound on.
+           Source: InnerPlayer_promo/explode, re-encoded at 720p. -->
+      <figure class="shot">
+        <video id="promo" src="promo.mp4" poster="promo-poster.jpg" width="1280" height="720"
+               autoplay muted loop playsinline controls preload="metadata"
+               aria-label="InnerPlayer promo: the volume knob turns up, the Player's parts come out one by one, the four themes, and the app icon"></video>
+      </figure>
       <figure class="shot">
         <img src="screenshot.png" width="1600" height="1089"
              alt="InnerPlayer in Player mode: the deck with cover, waveform and transport, the analog VU meter and volume knob, a track list and the inspector">
@@ -142,5 +150,13 @@
     <p class="small">InnerPlayer is an independent project, not affiliated with or endorsed by AlphaTheta /
       Pioneer DJ. rekordbox is a trademark of AlphaTheta Corporation.</p>
   </footer>
+  <script>
+    // No moving pictures for visitors who asked the system for less motion: show the poster instead.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const v = document.getElementById("promo");
+      v.removeAttribute("autoplay");
+      v.pause();
+    }
+  </script>
 </body>
 </html>
